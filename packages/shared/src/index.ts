@@ -2,3 +2,4 @@
 // here: the content build script (which reads files with gray-matter) lives in scripts/.
 export * from "./content/schema";
 export * from "./content/validate";
+export * from "./content/built";

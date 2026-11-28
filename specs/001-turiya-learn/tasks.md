@@ -89,7 +89,7 @@ story uses.
 - [X] T011 Implement `validatePath(lessons, { release })` in `packages/shared/src/content/validate.ts`, with the data-model §1 build checks, so that T009 passes.
   - **Development mode**: structure and order.
   - **Release mode**: also completeness (12 mantras, all 29 kārikās) and review fields.
-- [ ] T012 Implement the content build CLI in `packages/shared/scripts/build-content.ts`:
+- [X] T012 Implement the content build CLI in `packages/shared/scripts/build-content.ts`:
   - read `content/path/mandukya/*.md` with `gray-matter`;
   - validate with T010 and T011;
   - turn `note`, `summary` and any Markdown body into simple text blocks (`{ type: "p", spans: [{ text, em? }] }`);

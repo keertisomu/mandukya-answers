@@ -9,11 +9,11 @@
   "scripts": {
     "content:build": "pnpm --filter @turiya/shared run content:build",
     "content:check": "pnpm --filter @turiya/shared run content:check",
-    "typecheck": "pnpm -r run typecheck",
+    "typecheck": "pnpm content:build && pnpm -r run typecheck",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "pnpm -r run test",
+    "test": "pnpm content:build && pnpm -r run test",
     "test:crisis": "pnpm --filter @turiya/shared run test:crisis",
     "e2e": "pnpm --filter @turiya/mobile run e2e"
   },
