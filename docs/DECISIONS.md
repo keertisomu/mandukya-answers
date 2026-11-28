@@ -246,8 +246,19 @@ teachers' commentaries are still in copyright.
 
   Turiya itself still sends nothing, so v1 keeps its "nothing leaves the phone" promise.
 
-**Still open**: which of the three lesson layouts to build — A (study page), B (one phrase at a
-time) or C (verse first) — or a mix.
+- **Lesson layout: C, "verse first"** (decided 2026-11-28).
+  - The lesson opens with the verse (or this part of it) in a card at the top.
+  - Each phrase is tappable, with its **English pronunciation directly underneath**, so the whole
+    verse can be recited from the card.
+  - Below the card, three tabs:
+    - **Phrases**: the tapped phrase's meaning and note, with Previous / Next;
+    - **Gauḍapāda**: one featured kārikā, the rest one at a time;
+    - **Mantra & reflect**: the full mantra, summary, prompt and reply, then Finish.
+  - Rejected: A (one long scroll), which is good for reading but loses sight of the verse; and B
+    (one phrase per card), which is slow to re-read each morning.
+
+**Prototype**: [Turiya Lesson Prototype](https://claude.ai/artifact/PvZgpWg1HtCXKCinCKixFY) — throwaway, with placeholder Sanskrit and notes
+that will not ship.
 
 ---
 
@@ -258,7 +269,6 @@ time) or C (verse first) — or a mix.
 | Which translations of the 12 mantras and of Kārikā chapter 1, and their licences? | Research public-domain options first. This is on the critical path. For the 12 mantras, Hume's *Thirteen Principal Upanishads* (1921) is a likely public-domain choice: Hume died in 1940, so it should be free in Australia and India too, but confirm. It does **not** include Gauḍapāda's Kārikā, which needs its own translation. Newer translations are usually still in copyright, even though the text is ancient. |
 | Who writes the lesson meanings and notes, and who reviews them? | Needs a person. Blocks release. |
 | Feedback email address? | Needs the product owner. |
-| Lesson layout: A, B, C or a mix? | Not decided (DEC-13). |
 | Which model for Ask reflections (v2)? | `claude-sonnet-5-5`, or the cheapest model that passes the golden eval |
 | Expo or bare React Native? | Expo |
 | Any analytics in v1? | None. v1 sends nothing. |

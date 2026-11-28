@@ -36,7 +36,7 @@ Details are in [data-model.md](./data-model.md) and
 | # | Do this | Expect | Proves |
 |---|---|---|---|
 | 1 | Fresh install, **airplane mode on**, open the app | Lesson 1 opens | FR-001, FR-015, FR-017, SC-009 |
-| 2 | Read lesson 1 | Each phrase shows Devanagari, IAST, pronunciation, meaning and note, in order | FR-001, FR-002 |
+| 2 | Open lesson 1 | The verse is at the top with each phrase's pronunciation underneath; tapping a phrase shows its Devanagari, IAST, pronunciation, meaning and note | FR-001, FR-002 |
 | 3 | Reach the end of a mantra's last lesson | "What Gauḍapāda says" (where it has kārikās), then the full mantra with translation and source, summary, related state, prompt | FR-004, FR-005 |
 | 4 | Read mantra 7 | It spans several lessons with part headings. The last part features one kārikā (1.10); "More from Gauḍapāda" shows the other eight one at a time; the full mantra comes at the end | FR-002–FR-004 |
 | 5 | Finish a lesson, tap "next" | The next lesson opens straight away; the one after is locked; progress updates | FR-007, FR-008 |
