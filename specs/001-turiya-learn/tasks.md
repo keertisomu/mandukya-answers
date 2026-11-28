@@ -53,7 +53,7 @@ else.
 - [X] T003 [P] Scaffold `packages/shared/` as a TypeScript library with Zod, `gray-matter` and Vitest.
   - Files: `packages/shared/package.json`, `packages/shared/tsconfig.json`, `packages/shared/vitest.config.ts`, `packages/shared/src/index.ts`.
 - [X] T004 [P] Configure ESLint and Prettier for the whole repo in `eslint.config.mjs` and `.prettierrc`, with `lint` and `format` scripts in the root `package.json`.
-- [ ] T005 [P] Configure Jest with `jest-expo` and React Native Testing Library in `apps/mobile/jest.config.js`, with an MMKV mock in `apps/mobile/test/setup.ts`.
+- [X] T005 [P] Configure Jest with `jest-expo` and React Native Testing Library in `apps/mobile/jest.config.js`, with an MMKV mock in `apps/mobile/test/setup.ts`.
 - [X] T006 [P] Configure an Expo development build in `apps/mobile/eas.json` (profiles `development`, `preview`, `production`) and `apps/mobile/app.json`.
   - Set the app name "Turiya", bundle IDs and `newArchEnabled`.
   - Leave out `updates`.
