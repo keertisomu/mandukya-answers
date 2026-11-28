@@ -107,7 +107,7 @@ story uses.
 - [X] T015 [P] Write tests for the storage wrapper in `apps/mobile/test/storage.test.ts`: round trip, a corrupt value returns the fallback, and a throwing MMKV returns the fallback.
 - [X] T016 [P] Encode the design tokens in `apps/mobile/src/theme/tokens.ts`: colours, radii, spacing and type scale from `design/README.md` → "Design Tokens".
 - [X] T017 [P] Load the bundled fonts (Newsreader, Karla, Noto Serif Devanagari) in `apps/mobile/src/theme/fonts.ts`, with no network font loading.
-- [ ] T018 [P] Add `useReducedMotion()` in `apps/mobile/src/theme/motion.ts`. It returns the OS setting, and is used to turn off the `breathe`, `fadeup` and `driftglow` animations (FR-019).
+- [X] T018 [P] Add `useReducedMotion()` in `apps/mobile/src/theme/motion.ts`. It returns the OS setting, and is used to turn off the `breathe`, `fadeup` and `driftglow` animations (FR-019).
 - [ ] T019 [P] Create the base components in `apps/mobile/src/components/`: `Screen.tsx`, `Card.tsx`, `Button.tsx` (minimum 44px target, FR-018), `SanskritText.tsx` (Noto Serif Devanagari) and `Eyebrow.tsx`.
 - [ ] T020 Create the app shell in `apps/mobile/app/`, with the tabs labelled in English with British/Commonwealth spelling (FR-021):
   - root layout in `apps/mobile/app/_layout.tsx`: load fonts, hide the splash screen;
