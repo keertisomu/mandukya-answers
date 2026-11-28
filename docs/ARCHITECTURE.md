@@ -34,9 +34,15 @@ Ask, the AI reflection feature, comes in v2 and adds a server. Its design is in
 ### Screens
 - **Tabs**: Learn (opens first) and Journal.
 - **Learn home**: saved lessons at the top, then "continue" (the next lesson) and progress.
-- **Lesson**: the mantra's phrases one after another, under part headings where it has parts. A
-  mantra's last part then shows "What Gauḍapāda says" (one featured kārikā; the rest under an
-  expandable "More from Gauḍapāda", one at a time), the full mantra, summary and prompt.
+- **Lesson** (layout C, "verse first", DEC-13):
+  - a verse card at the top, with the mantra's phrases as tappable chips, each with its
+    pronunciation underneath;
+  - below it, three tabs:
+    - **Phrases**: the tapped phrase's meaning and note;
+    - **Gauḍapāda**: one featured kārikā; the rest under "More from Gauḍapāda", one at a time;
+    - **Mantra & reflect**: the full mantra, summary, prompt and reply.
+
+  The Gauḍapāda and mantra tabs appear on a mantra's last part.
 - **Other screens**: a journal entry, the Support sheet and settings (the reminder).
 - **Header**: every screen has a small, muted **Support** item next to its other actions.
 - **Designs**: the visual style (colours, type, calm feel) comes from the handoff in `design/`. The

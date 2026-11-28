@@ -144,17 +144,21 @@ lessons.
 
 - [ ] T023 [US1] Implement the progress store in `apps/mobile/src/features/learn/progress.ts`, on the T014 storage, so that T022 passes.
   - Functions: `getStatus(lessonId)` (`locked`, `available` or `completed`), `complete(lessonId)` (also sets `lastReadOn` to today's local date), `nextLesson()`, `isFinished()` and `restart()`.
-- [ ] T024 [P] [US1] Build `PhraseCard` in `apps/mobile/src/features/learn/components/PhraseCard.tsx`. It shows Devanagari, IAST, pronunciation, meaning and note (FR-002).
-- [ ] T025 [P] [US1] Build `PartHeading` in `apps/mobile/src/features/learn/components/PartHeading.tsx`. It shows "Part n of m · heading" (FR-002, FR-003).
+- [ ] T024 [P] [US1] Build `PhraseDetail` in `apps/mobile/src/features/learn/components/PhraseDetail.tsx`: the selected phrase's Devanagari (large), IAST, pronunciation, meaning and note, with Previous / Next through the phrases (FR-002).
+- [ ] T025 [P] [US1] Build `VerseCard` in `apps/mobile/src/features/learn/components/VerseCard.tsx` (FR-002, FR-003; DEC-13 layout C):
+  - the part eyebrow ("Part n of m · heading") and title;
+  - the lesson's phrases flowing as a verse, each a tappable chip with the Devanagari and its **pronunciation directly underneath**;
+  - the selected phrase highlighted; each chip's accessibility label is its IAST and pronunciation;
+  - the hint "Read the line under each phrase aloud to recite the verse. Tap any phrase to study it."
 - [ ] T026 [P] [US1] Build `GaudapadaSection` in `apps/mobile/src/features/learn/components/GaudapadaSection.tsx` (FR-004).
   - A "What Gauḍapāda says" heading.
   - The **one** `featured` kārikā as a card: Devanagari, IAST, pronunciation, translation, source, note.
   - A "More from Gauḍapāda" expander, collapsed by default. Opened, it shows the other kārikās **one at a time** ("Kārikā 2 of 9") with Previous and Next. Two kārikās are never on screen together.
   - The section is left out when there are no kārikās.
 - [ ] T027 [P] [US1] Build `MantraEnding` in `apps/mobile/src/features/learn/components/MantraEnding.tsx` (FR-005): the full mantra (all fields and source), the summary, the related state with its tint, and the prompt text.
-- [ ] T028 [US1] Build the lesson screen in `apps/mobile/app/lesson/[id].tsx`, using T024–T027:
-  - the title, then phrases in order under a part heading where there is one;
-  - on the mantra's last part: `GaudapadaSection` then `MantraEnding`;
+- [ ] T028 [US1] Build the lesson screen in `apps/mobile/app/lesson/[id].tsx`, using T024–T027, in layout C, "verse first" (DEC-13; see the prototype):
+  - the `VerseCard` at the top;
+  - below it, three tabs: **Phrases** (`PhraseDetail` for the tapped phrase; tapping a chip switches to this tab), **Gauḍapāda** (`GaudapadaSection`, on a mantra's last part only) and **Mantra & reflect** (`MantraEnding`, on a mantra's last part; otherwise a short "the full mantra comes at the end of part m" line);
   - a **Finish** button that calls `complete()`, then offers "Next lesson" or shows "The next lesson is ready whenever you are." (FR-007);
   - locked lessons can't be opened.
 - [ ] T029 [US1] Build the Learn home in `apps/mobile/app/(tabs)/learn.tsx`:
@@ -399,7 +403,7 @@ T014 storage wrapper        T016 tokens        T017 fonts
 T018 reduced motion         T019 base components    T021 content access
 
 # US1 components, together:
-T024 PhraseCard    T025 PartHeading    T026 GaudapadaSection    T027 MantraEnding
+T024 PhraseDetail    T025 VerseCard    T026 GaudapadaSection    T027 MantraEnding
 
 # US4 tests, together:
 T046 crisis test set    T047 matcher tests    T048 support-services test

@@ -1,7 +1,7 @@
 # Specification Quality Checklist: Turiya v1 — Learn the Māṇḍūkya
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-10-17 · **Last validated**: 2026-11-24
+**Created**: 2026-10-17 · **Last validated**: 2026-11-28
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -48,6 +48,8 @@
     SC-012, SC-013).
 
   All items still pass.
+- **2026-11-28 update**: lesson layout C, "verse first", with each phrase's pronunciation under it
+  in the verse (US1 scenario 2, FR-002; DEC-13). All items still pass.
 - Earlier validations: 2026-10-17, 2026-10-24, 2026-11-06 and 2026-11-07 (see git history).
 - Crisis checking is described by outcome only (on the phone, leaning toward showing support). How
   it works is in `docs/ARCHITECTURE.md`.

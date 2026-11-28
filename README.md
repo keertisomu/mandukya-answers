@@ -44,6 +44,7 @@ The full rules are in the [constitution](.specify/memory/constitution.md) and th
 | What comes after v1? | [Roadmap](docs/ROADMAP.md) and the [Ask v2 design](docs/ASK_V2_DESIGN.md) |
 | Is there a market? | [Market validation](docs/MARKET_VALIDATION.md) |
 | What are the project's rules? | [Constitution](.specify/memory/constitution.md) |
+| What will a lesson look like? | [Lesson prototype](https://claude.ai/artifact/PvZgpWg1HtCXKCinCKixFY), layout C, "verse first" (placeholder content) |
 | What does the visual style look like? | [Design handoff](design/README.md) |
 
 ## Needs a person before launch

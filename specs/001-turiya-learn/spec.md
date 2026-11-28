@@ -12,7 +12,9 @@
     explain them** (2026-11-23);
   - **from the prototype** (2026-11-24): one featured kārikā per mantra, the rest one at a time; a
     "Support" item in the header with mental health support and feedback; and **v1 launches in
-    Australia and India**.
+    Australia and India**;
+  - **lesson layout: "verse first"** (prototype layout C, 2026-11-28), with each phrase's
+    pronunciation shown under it in the verse.
 - The lesson format is modelled on a phrase-by-phrase study of Māṇḍūkya mantra 7 shared by the
   product owner.
 
@@ -55,10 +57,11 @@ Later plans are in `docs/ROADMAP.md`.
 
 ### User Story 1 - Learn a mantra phrase by phrase, with Gauḍapāda's help (Priority: P1)
 
-The person opens the app to their next lesson. The mantra is broken into short phrases. For each
-phrase they see:
-- the Sanskrit;
-- an easy pronunciation guide;
+The person opens the app to their next lesson. At the top is the mantra, or this part of it, shown
+as a verse: its phrases in Devanagari, each with an easy English pronunciation directly underneath.
+So the whole verse can be read aloud straight from the top. Tapping a phrase opens it below, with:
+- the Sanskrit and its transliteration;
+- the pronunciation;
 - its meaning;
 - a short plain-words note on what it points to.
 
@@ -83,8 +86,9 @@ confirm progress shows "2 of N".
 **Acceptance Scenarios**:
 
 1. **Given** a first launch, **When** the app opens, **Then** lesson 1 (mantra 1) is shown.
-2. **Given** a lesson, **When** the person reads it, **Then** each phrase shows its Devanagari,
-   transliteration, pronunciation guide, meaning and note, in the mantra's order.
+2. **Given** a lesson, **When** it opens, **Then** the verse is shown at the top with every phrase's
+   pronunciation directly underneath it. Tapping a phrase shows its Devanagari, transliteration,
+   pronunciation, meaning and note below, and the person can step through the phrases in order.
 3. **Given** a mantra that Gauḍapāda comments on, **When** the person reaches "What Gauḍapāda says",
    **Then** they see the one most helpful kārikā, with Devanagari, transliteration, pronunciation,
    translation, source and a plain note on how it clarifies the mantra.
@@ -250,6 +254,10 @@ reading done and shows no journal content, then turn it off and confirm it stops
   - an easy pronunciation guide (syllables split, long sounds shown plainly, e.g. "MAAN-doo-kya");
   - its meaning;
   - a short plain-words note.
+
+  The lesson MUST open with the mantra's phrases shown together as a verse, each with its
+  pronunciation directly underneath, so the verse can be recited from there. Tapping a phrase MUST
+  show its details.
 
   Where a mantra has natural parts, its phrases MUST be grouped under short headings (e.g. mantra
   7: "Not the knower", "Not the known", "What it is").
