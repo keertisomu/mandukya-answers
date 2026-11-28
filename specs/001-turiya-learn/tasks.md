@@ -86,7 +86,7 @@ story uses.
   - a mantra with kārikās that doesn't have exactly one `featured`;
   - in **release** mode: mantras 1–12 not all present, any of Kārikā 1.1–1.29 missing, or `reviewedBy` missing.
 - [X] T010 Implement the Zod schemas `Phrase`, `Karika`, `Ending` and `Lesson` in `packages/shared/src/content/schema.ts`, exactly as in data-model §1, so that T008 passes.
-- [ ] T011 Implement `validatePath(lessons, { release })` in `packages/shared/src/content/validate.ts`, with the data-model §1 build checks, so that T009 passes.
+- [X] T011 Implement `validatePath(lessons, { release })` in `packages/shared/src/content/validate.ts`, with the data-model §1 build checks, so that T009 passes.
   - **Development mode**: structure and order.
   - **Release mode**: also completeness (12 mantras, all 29 kārikās) and review fields.
 - [ ] T012 Implement the content build CLI in `packages/shared/scripts/build-content.ts`:
