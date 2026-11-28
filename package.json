@@ -1,0 +1,30 @@
+{
+  "name": "turiya",
+  "private": true,
+  "description": "Turiya — learn the Māṇḍūkya Upaniṣad with Gauḍapāda's Kārikā",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "content:build": "pnpm --filter @turiya/shared run content:build",
+    "content:check": "pnpm --filter @turiya/shared run content:check",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm -r run test",
+    "test:crisis": "pnpm --filter @turiya/shared run test:crisis",
+    "e2e": "pnpm --filter @turiya/mobile run e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

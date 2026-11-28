@@ -43,14 +43,14 @@ else.
 
 **Purpose**: an empty monorepo that installs, typechecks, lints and tests.
 
-- [ ] T001 Create the pnpm monorepo root with workspaces `apps/*` and `packages/*`.
+- [X] T001 Create the pnpm monorepo root with workspaces `apps/*` and `packages/*`.
   - Files: `package.json` (scripts `typecheck`, `lint`, `test`, `content:check`, `test:crisis`, `e2e`), `pnpm-workspace.yaml`, `tsconfig.base.json` (strict) and `.nvmrc` (Node 24).
 - [ ] T002 Scaffold the Expo app in `apps/mobile/` with Expo SDK 58 (or the latest stable), TypeScript and Expo Router.
   - Also add `expo-localization` (device region for the support list, research R12).
   - Use the tabs template, trimmed to nothing.
   - Add `react-native-mmkv`, `expo-notifications` and `@expo-google-fonts/{newsreader,karla,noto-serif-devanagari}`.
   - Do **not** add `expo-updates` or any analytics or crash SDK (research R8).
-- [ ] T003 [P] Scaffold `packages/shared/` as a TypeScript library with Zod, `gray-matter` and Vitest.
+- [X] T003 [P] Scaffold `packages/shared/` as a TypeScript library with Zod, `gray-matter` and Vitest.
   - Files: `packages/shared/package.json`, `packages/shared/tsconfig.json`, `packages/shared/vitest.config.ts`, `packages/shared/src/index.ts`.
 - [ ] T004 [P] Configure ESLint and Prettier for the whole repo in `eslint.config.mjs` and `.prettierrc`, with `lint` and `format` scripts in the root `package.json`.
 - [ ] T005 [P] Configure Jest with `jest-expo` and React Native Testing Library in `apps/mobile/jest.config.js`, with an MMKV mock in `apps/mobile/test/setup.ts`.

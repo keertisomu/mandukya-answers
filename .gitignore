@@ -30,3 +30,15 @@ Thumbs.db
 # Native
 *.keystore
 ios/Pods/
+*.tmp
+coverage/
+.worktrees/
+
+# Expo (continuous native generation: ios/ and android/ come from `expo prebuild`)
+apps/mobile/ios/
+apps/mobile/android/
+apps/mobile/expo-env.d.ts
+apps/mobile/.expo-export/
+
+# Generated lesson bundle (built from content/ by `pnpm content:build`)
+apps/mobile/src/content/generated/
