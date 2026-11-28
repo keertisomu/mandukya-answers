@@ -101,10 +101,10 @@ story uses.
 
 ### App foundations
 
-- [ ] T014 [P] Implement the storage wrapper in `apps/mobile/src/storage/storage.ts`:
+- [X] T014 [P] Implement the storage wrapper in `apps/mobile/src/storage/storage.ts`:
   - typed `read(key, fallback)` and `write(key, value)` over MMKV, for the keys `turiya_progress_v1`, `turiya_saved_v1`, `turiya_journal_v1` and `turiya_settings_v1`;
   - every call wrapped in try/catch, returning the fallback on failure (data-model §2).
-- [ ] T015 [P] Write tests for the storage wrapper in `apps/mobile/test/storage.test.ts`: round trip, a corrupt value returns the fallback, and a throwing MMKV returns the fallback.
+- [X] T015 [P] Write tests for the storage wrapper in `apps/mobile/test/storage.test.ts`: round trip, a corrupt value returns the fallback, and a throwing MMKV returns the fallback.
 - [ ] T016 [P] Encode the design tokens in `apps/mobile/src/theme/tokens.ts`: colours, radii, spacing and type scale from `design/README.md` → "Design Tokens".
 - [ ] T017 [P] Load the bundled fonts (Newsreader, Karla, Noto Serif Devanagari) in `apps/mobile/src/theme/fonts.ts`, with no network font loading.
 - [ ] T018 [P] Add `useReducedMotion()` in `apps/mobile/src/theme/motion.ts`. It returns the OS setting, and is used to turn off the `breathe`, `fadeup` and `driftglow` animations (FR-019).
