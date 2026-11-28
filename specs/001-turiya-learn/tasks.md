@@ -57,7 +57,7 @@ else.
 - [X] T006 [P] Configure an Expo development build in `apps/mobile/eas.json` (profiles `development`, `preview`, `production`) and `apps/mobile/app.json`.
   - Set the app name "Turiya", bundle IDs and `newArchEnabled`.
   - Leave out `updates`.
-- [ ] T007 [P] Add CI in `.github/workflows/ci.yml`: on push and PR, run `pnpm install`, `typecheck`, `lint`, `test`, `content:check` and `test:crisis` on Node 24.
+- [X] T007 [P] Add CI in `.github/workflows/ci.yml`: on push and PR, run `pnpm install`, `typecheck`, `lint`, `test`, `content:check` and `test:crisis` on Node 24.
 
 **Checkpoint**: `pnpm install && pnpm typecheck && pnpm lint && pnpm test` pass on an empty project.
 
