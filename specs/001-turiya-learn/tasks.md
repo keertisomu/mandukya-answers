@@ -95,7 +95,7 @@ story uses.
   - turn `note`, `summary` and any Markdown body into simple text blocks (`{ type: "p", spans: [{ text, em? }] }`);
   - write `apps/mobile/src/content/generated/path.json` with a `contentVersion` (content hash);
   - wire up `pnpm content:check`, which validates only, and `pnpm content:check --release`.
-- [ ] T013 Add development-only draft lessons in `content/path/mandukya/`, so the app can be built before real content arrives.
+- [X] T013 Add development-only draft lessons in `content/path/mandukya/`, so the app can be built before real content arrives.
   - Files: `content/path/mandukya/01-mantra-1.md`, `content/path/mandukya/07-mantra-7-not-the-knower.md`, `content/path/mandukya/08-mantra-7-not-the-known.md`, `content/path/mandukya/09-mantra-7-what-it-is.md`.
   - Use the contract example. Mark every `note`, `meaning` and `summary` as `"DRAFT — not reviewed"`, and give no `reviewedBy`, so a release build can never ship them.
 
