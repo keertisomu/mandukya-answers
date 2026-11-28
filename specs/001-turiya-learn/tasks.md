@@ -113,7 +113,7 @@ story uses.
   - root layout in `apps/mobile/app/_layout.tsx`: load fonts, hide the splash screen;
   - two-tab layout in `apps/mobile/app/(tabs)/_layout.tsx`: Learn, then Journal; the app opens to Learn (FR-015);
   - placeholder screens `apps/mobile/app/(tabs)/learn.tsx` and `apps/mobile/app/(tabs)/journal.tsx`.
-- [ ] T021 [P] Implement the content access module in `apps/mobile/src/content/path.ts`, which loads `generated/path.json`. It provides `getLessons()`, `getLesson(id)`, `getLessonByOrder(n)` and `lessonCount()`.
+- [X] T021 [P] Implement the content access module in `apps/mobile/src/content/path.ts`, which loads `generated/path.json`. It provides `getLessons()`, `getLesson(id)`, `getLessonByOrder(n)` and `lessonCount()`.
 
 **Checkpoint**: `pnpm content:check` passes on the draft lessons; the app boots offline to an empty
 Learn tab; storage tests pass.
