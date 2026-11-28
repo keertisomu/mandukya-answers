@@ -72,13 +72,13 @@ story uses.
 
 ### Content schema and build (contracts/lesson-file.md, data-model §1)
 
-- [ ] T008 [P] Write failing tests for single-file validation in `packages/shared/test/content/schema.test.ts`. Cover:
+- [X] T008 [P] Write failing tests for single-file validation in `packages/shared/test/content/schema.test.ts`. Cover:
   - a valid mantra 7 part 1 file (from the contract example);
   - a missing `pronunciation`;
   - `karikas` or `ending` on a non-last part;
   - `featured` missing;
   - a bad `mantra` number.
-- [ ] T009 [P] Write failing tests for whole-Path validation in `packages/shared/test/content/validate.test.ts`. Cover:
+- [X] T009 [P] Write failing tests for whole-Path validation in `packages/shared/test/content/validate.test.ts`. Cover:
   - a gap in `order`;
   - `part.n` out of range;
   - two endings for one mantra;
