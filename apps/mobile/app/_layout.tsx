@@ -12,7 +12,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {
 
 export const unstable_settings = {
   // The app opens to the tabs, on Learn (FR-015).
-  initialRouteName: "(tabs)",
+  anchor: "(tabs)",
 };
 
 export default function RootLayout() {
