@@ -38,6 +38,7 @@ The full rules are in the [constitution](.specify/memory/constitution.md) and th
 | What does v1 do? | [Spec](specs/001-turiya-learn/spec.md) — the source of truth |
 | How is it built? | [Architecture](docs/ARCHITECTURE.md), then the detailed [plan](specs/001-turiya-learn/plan.md), [data model](specs/001-turiya-learn/data-model.md), [research](specs/001-turiya-learn/research.md) |
 | How are lessons written? | [Lesson file format](specs/001-turiya-learn/contracts/lesson-file.md) |
+| How do I set up my computer and build it locally? | [Local runbook](docs/RUNBOOK_LOCAL.md) |
 | How do I run and test it? | [Quickstart](specs/001-turiya-learn/quickstart.md) |
 | In what order do we build it? | [Implementation plan](docs/IMPLEMENTATION_PLAN.md), then the [task list](specs/001-turiya-learn/tasks.md) (80 tasks) |
 | Why was it decided this way? | [Decisions](docs/DECISIONS.md) |
