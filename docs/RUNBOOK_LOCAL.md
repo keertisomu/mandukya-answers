@@ -1,229 +1,183 @@
-# Runbook: working on Turiya on your own computer
+# Run Turiya on your computer
 
-How to build Turiya with Claude Code on your machine, and how to run the app once code exists.
-Written for **Windows** (PowerShell), with notes where macOS differs.
+How to launch the Turiya app on your own computer, on an Android emulator, an Android phone or an
+iPhone, and try its features.
 
-| You want to… | Go to |
-|---|---|
-| Set up your computer once | [1. One-time setup](#1-one-time-setup) |
-| Start building with Claude Code | [2. Build with Claude Code](#2-build-with-claude-code-in-a-worktree) |
-| Run the app and its checks | [3. Run the app](#3-run-the-app-once-code-exists) |
-| Finish and merge your work | [4. Finish a piece of work](#4-finish-a-piece-of-work) |
-| Fix a problem | [5. Troubleshooting](#5-troubleshooting) |
-
-> **Status**: the repo holds the plan (spec, plan, 80 tasks) but **no app code yet**. Part 3 works
-> once setup and foundations (tasks T001–T021) are built.
+> **Not runnable yet.** The repo holds the plan, but the app's code is still being built (tasks
+> T001–T021 onward in `specs/001-turiya-learn/tasks.md`). These steps work once that code is merged
+> into `main`. Until reviewed lessons arrive, the app shows **draft lessons** marked "DRAFT — not
+> reviewed".
 
 ---
 
-## 1. One-time setup
+## 1. What you need
 
-### Tools
+| Tool | Why | Get it |
+|---|---|---|
+| **Git** | To download the code | git-scm.com |
+| **Node.js 24 LTS** | Runs the app's tools | nodejs.org |
+| **pnpm** | Installs the app's packages | Comes with Node: run `corepack enable` |
+| **Android Studio** | Gives you an Android emulator (Windows, Mac or Linux) | developer.android.com/studio |
+| **Xcode 26** *(Mac only, optional)* | Gives you an iPhone simulator | Mac App Store |
 
-Open **PowerShell** and check each tool:
+Check them in a terminal (PowerShell on Windows):
 
 ```powershell
-git --version      # Git for Windows: git-scm.com
-node --version     # Node.js 24 LTS: nodejs.org
-corepack enable    # switches on pnpm, which comes with Node
+git --version
+node --version     # should start with v24
+corepack enable
 pnpm --version
 ```
 
-| Tool | Why | Install |
-|---|---|---|
-| Git for Windows | Version control. Claude Code on Windows also needs its Git Bash. | git-scm.com |
-| Node.js 24 LTS | Runs the build, tests and Expo | nodejs.org |
-| pnpm | The project's package manager | `corepack enable` |
-| Claude Code | Does the building | See below |
-| Android Studio | An Android emulator, for running the app (part 3) | developer.android.com/studio |
-
-### Claude Code
-
-Pick one:
-- **Desktop app**: download the Claude desktop app from claude.ai, sign in, and use its **Code**
-  tab.
-- **Command line**: `npm install -g @anthropic-ai/claude-code`, then run `claude` in a folder and
-  sign in when asked.
-
-### Windows settings (once)
+**On Windows, run once** to avoid two common errors:
 
 ```powershell
-git config --global core.longpaths true                    # node_modules paths get long
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned        # lets pnpm's scripts run
-```
-
-### Get the repo
-
-If you don't have it yet:
-
-```powershell
-git clone https://github.com/keertisomu/mandukya-answers.git C:\per\mandukya-answers
+git config --global core.longpaths true                 # long file paths
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned     # lets pnpm run
 ```
 
 ---
 
-## 2. Build with Claude Code in a worktree
+## 2. Get the code
 
-A **worktree** is a second working folder for the same repo, on its own branch. Claude Code
-builds there while your main folder stays on `main`, untouched. This project keeps worktrees
-**inside** the project folder, under `.worktrees\` (already ignored by git).
-
-### Step 1: start from the latest `main`
+First time:
 
 ```powershell
-cd C:\per\mandukya-answers
+git clone https://github.com/keertisomu/mandukya-answers.git
+cd mandukya-answers
+```
+
+Already have it? Update it:
+
+```powershell
+cd mandukya-answers
 git checkout main
 git pull
 ```
 
-### Step 2: create the worktree
-
-Pick a short branch name for the piece of work, e.g. `impl/setup-foundations`:
-
-```powershell
-git worktree add .worktrees\setup-foundations -b impl/setup-foundations main
-```
-
-### Step 3: open Claude Code in it
-
-```powershell
-cd C:\per\mandukya-answers\.worktrees\setup-foundations
-claude
-```
-
-In the desktop app, open the folder `C:\per\mandukya-answers\.worktrees\setup-foundations`
-instead.
-
-### Step 4: tell it what to build
-
-Work through the task list in phases (`specs/001-turiya-learn/tasks.md`). The first prompt:
-
-```text
-/speckit-implement Implement only Phase 1 (Setup) and Phase 2 (Foundational), tasks T001–T021,
-from specs/001-turiya-learn/tasks.md. Read plan.md, research.md, data-model.md,
-contracts/lesson-file.md, quickstart.md and .specify/memory/constitution.md first.
-Write the content tests (T008, T009) before the schema and validator (T010, T011).
-Draft lessons (T013) must be marked "DRAFT — not reviewed" with no reviewedBy.
-No expo-updates, analytics or crash SDKs. Tick each finished task [X] in tasks.md.
-Done when pnpm install, typecheck, lint, test and content:check all pass and the app
-boots to an empty Learn tab. Commit in small steps on this branch and push it.
-Don't merge or open a PR.
-```
-
-Later phases follow the same pattern, one phase per worktree and branch:
-
-| Order | Phase | Tasks | Needs |
-|---|---|---|---|
-| 1 | Setup and foundations | T001–T021 | Nothing |
-| 2 | US1 Learn (the MVP) | T022–T031 | 1 |
-| 3 | US2 Saved | T032–T037 | 2 |
-| 4 | US3 Journal | T038–T045 | 2 |
-| 5 | US4 Safety and Support | T046–T060 | 4 for the reply crisis check |
-| 6 | US5 Reminder | T061–T064 | 5 (settings screen) |
-| 7 | Polish and release | T074–T080 | 2–5 and reviewed content |
-
-Phase 8, the content track (T065–T073), is people's work: writing and reviewing lessons. It runs
-alongside all of the above.
-
-### Step 5: while it works
-
-- **Approve commands** (like `pnpm install`) as Claude Code asks, or choose a more permissive mode.
-- **The spec-kit scripts** under `.specify/scripts/powershell/` run on Windows as they are.
-- **Check progress** in `specs/001-turiya-learn/tasks.md`: finished tasks are ticked `[X]`.
-
 ---
 
-## 3. Run the app (once code exists)
+## 3. Install
 
-These commands exist after tasks T001–T021. Run them from the worktree, or from the main folder
-after merging.
-
-### Install and check
+From the `mandukya-answers` folder:
 
 ```powershell
 pnpm install
-pnpm typecheck
-pnpm lint
-pnpm test                        # unit and screen tests
-pnpm content:check               # every lesson file is valid
-pnpm test:crisis                 # crisis test set (from US4)
-pnpm content:check --release     # also needs every lesson reviewed (fails while drafts remain)
+pnpm content:check      # checks the lesson files; should report no errors
 ```
 
-### See the app on Android (Windows)
+---
 
-The app uses MMKV storage, so it **doesn't run in Expo Go**. It needs a *development build*.
+## 4. Launch the app
 
-1. **Make an emulator**: in Android Studio, open **Device Manager → Create device**, pick a phone,
-   then start it. Or plug in an Android phone with USB debugging on.
-2. **Build and run**:
+Turiya stores your progress with a library that needs its own app build, so it **does not open
+in Expo Go**. Use one of the options below. The first launch builds the app and takes several
+minutes; later launches take seconds.
+
+### Option A: Android emulator (Windows, Mac or Linux)
+
+1. Open **Android Studio** → **Device Manager** → **Create device**. Pick a recent phone and
+   finish the wizard.
+2. Press **▶** to start the emulator, and wait until its home screen appears.
+3. In your terminal:
    ```powershell
    pnpm --filter mobile android
    ```
-   The first build takes several minutes. After that, code changes reload in seconds.
+   Turiya installs on the emulator and opens.
 
-### See the app on iPhone
+### Option B: your Android phone
 
-- **On a Mac**: install Xcode 26, then run `pnpm --filter mobile ios`.
-- **From Windows**: iOS builds need Expo's cloud build service (EAS). Create a free account at
-  expo.dev, then run:
-  ```powershell
-  npx eas-cli build --profile development --platform ios
-  ```
-  Install the result on your iPhone from the link it gives.
+1. On the phone, turn on **Developer options → USB debugging**.
+2. Connect it by USB and accept the "Allow USB debugging?" prompt.
+3. Run `pnpm --filter mobile android`.
 
-### Check the app against the spec
+### Option C: iPhone simulator (Mac only)
 
-`specs/001-turiya-learn/quickstart.md` lists 17 scenarios, each tied to a requirement. Examples:
-- open the app in airplane mode;
-- save mantra 7 and reopen it in two taps;
-- write crisis wording in a journal reply and see mental health support open.
+```bash
+pnpm --filter mobile ios
+```
 
-Run them before every release.
+### Option D: your iPhone, from Windows
+
+iPhone builds can't be made on Windows, so Expo's free cloud build service makes one for you:
+1. Create a free account at **expo.dev**.
+2. Run:
+   ```powershell
+   npx eas-cli build --profile development --platform ios
+   ```
+3. Open the link it gives you on your iPhone to install the app.
+
+**Live changes**: while the app is open, the terminal keeps running. Press **r** in it to reload
+the app, or **Ctrl+C** to stop.
 
 ---
 
-## 4. Finish a piece of work
+## 5. Take a tour
 
-1. **Push the branch** if Claude Code hasn't already:
-   ```powershell
-   git push -u origin impl/setup-foundations
-   ```
-2. **Open a pull request** on GitHub from that branch into `main`, or ask Claude Code to.
-3. **Merge with "Create a merge commit"**, not "Squash and merge". Squashing leaves the branch
-   looking unmerged, which causes push errors later.
-4. **Update your main folder and remove the worktree**:
-   ```powershell
-   cd C:\per\mandukya-answers
-   git checkout main
-   git pull
-   git worktree remove .worktrees\setup-foundations
-   git branch -d impl/setup-foundations
-   ```
+The app works **fully offline**. Turn on airplane mode if you want to prove it.
+
+### Learn (opens first)
+1. **Lesson 1** opens straight away. At the top is the verse, with each phrase's **English
+   pronunciation underneath** — read it aloud.
+2. **Tap a phrase**. The **Phrases** tab below shows its transliteration, meaning and a short note.
+   Use **Previous / Next** to go through them all.
+3. **Finish the lesson**, then choose **Next lesson** or stop. Progress shows as "Lesson 2 of N".
+
+### Mantra 7 and Gauḍapāda
+1. Keep going to **mantra 7**. It's spread over **3 lessons**: "Not the knower", "Not the known"
+   and "What it is".
+2. On part 3, open the **Gauḍapāda** tab. One kārikā is featured; tap **More from Gauḍapāda** to
+   read the others **one at a time**.
+3. Open **Mantra & reflect** for the whole mantra, a short summary and a "live it today" prompt.
+
+### Saved
+- On any lesson you've reached, tap **☆ Save**. It now sits at the **top of Learn**, two taps from
+  opening the app — handy for re-reading mantra 7 each morning.
+
+### Journal
+1. Under a lesson's prompt, write a few lines and tap **Save to journal**.
+2. Open the **Journal** tab: your reply is there, newest first. Tap it to read it and jump back to
+   the lesson.
+3. To change a reply, edit it from the lesson. The Journal itself is read-only.
+
+### Support (top of every screen)
+1. Tap **Support** → **Mental health support**. You'll see services for your phone's region
+   (Australia or India), with a switch between the two.
+2. Tap **Support** → **Give feedback**. Your email app opens with a message addressed to the team.
+   Nothing is sent unless you send it.
+
+### Daily reminder
+- In **Settings**, turn on the reminder and pick a time a couple of minutes ahead. Don't read a
+  lesson, and a gentle reminder arrives. On a day you've read a lesson, it stays quiet.
+
+### What you won't see in v1
+Ask (reflections on everyday problems), accounts, sync, streaks or audio. They're planned for
+later (see `docs/ROADMAP.md`).
 
 ---
 
-## 5. Troubleshooting
+## 6. Start over
+
+Everything is stored **only on the device**:
+- **To reset**: uninstall the app (or wipe the emulator's data in Android Studio's Device Manager),
+  then launch it again.
+- **To see the app as a new user would**: do the same.
+
+---
+
+## 7. If something goes wrong
 
 | Problem | Fix |
 |---|---|
-| `pnpm` isn't recognised | Run `corepack enable`, then open a new PowerShell window. |
-| "running scripts is disabled on this system" | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
-| "Filename too long" during install | `git config --global core.longpaths true`, then delete `node_modules` and reinstall. |
-| `git worktree add` says the branch exists | Choose another branch name, or use `git worktree add .worktrees\<name> <existing-branch>`. |
-| The app opens in Expo Go and crashes | Expected: MMKV needs a development build. Use `pnpm --filter mobile android`. |
-| Android build can't find the SDK | In Android Studio, install the SDK (SDK Manager), and set `ANDROID_HOME` to its folder. |
-| `content:check --release` fails | Expected until every lesson has `reviewedBy` and `reviewedOn`. Use `content:check` while developing. |
-| Push rejected after a squash merge | Ask Claude Code to reconcile the branch with `main` using a merge, not a force push. |
+| `pnpm` isn't recognised | Run `corepack enable`, then open a new terminal window. |
+| "running scripts is disabled on this system" (Windows) | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
+| "Filename too long" during install (Windows) | `git config --global core.longpaths true`, delete `node_modules`, then `pnpm install` again. |
+| The app opens in **Expo Go** and crashes | Expected. Use `pnpm --filter mobile android` (or `ios`) instead of Expo Go. |
+| "No Android connected device found" | Start the emulator first (step 4A), or reconnect your phone and accept the USB prompt. |
+| "SDK location not found" | In Android Studio, open **SDK Manager** and install the latest SDK, then restart the terminal. |
+| The app shows lessons marked "DRAFT" | Expected until the reviewed lessons are added. |
+| `pnpm content:check` reports errors | A lesson file is malformed; the message names the file and field. |
+| The reminder never arrives | Allow notifications for Turiya in the phone's settings, and check you haven't read a lesson today. |
 
----
-
-## Where things are
-
-| Path | Holds |
-|---|---|
-| `specs/001-turiya-learn/` | What v1 does (`spec.md`) and how it's built (`plan.md`, `tasks.md`, …) |
-| `docs/` | Architecture, decisions, roadmap, this runbook |
-| `.specify/` | spec-kit's constitution, templates and scripts |
-| `design/` | The original visual design handoff |
-| `apps/mobile`, `packages/shared`, `content/` | App code, shared code and lessons (created by T001–T021) |
+To check the app against everything it's meant to do, see the 17 scenarios in
+`specs/001-turiya-learn/quickstart.md`.

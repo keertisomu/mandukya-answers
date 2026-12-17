@@ -31,5 +31,5 @@ Thumbs.db
 *.keystore
 ios/Pods/
 
-# Local git worktrees (see docs/RUNBOOK_LOCAL.md)
+# Local git worktrees
 .worktrees/
