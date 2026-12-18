@@ -30,3 +30,6 @@ Thumbs.db
 # Native
 *.keystore
 ios/Pods/
+
+# Local git worktrees
+.worktrees/
