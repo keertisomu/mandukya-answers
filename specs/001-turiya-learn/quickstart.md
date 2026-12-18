@@ -16,7 +16,7 @@ the app.
 ```bash
 pnpm install
 pnpm content:check            # every lesson file is valid; all 12 mantras and 29 kārikās present
-pnpm --filter mobile ios      # or: android
+pnpm --filter @turiya/mobile ios      # or: android
 ```
 
 ## Automated checks
