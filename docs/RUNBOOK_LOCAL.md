@@ -3,12 +3,10 @@
 How to launch the Turiya app on your own computer, on an Android emulator, an Android phone or an
 iPhone, and try its features.
 
-> **Where the code is.** Setup and foundations (tasks T001–T021) are on the branch
-> **`impl/setup-foundations`** and not yet merged into `main`. Until they are, run these steps on that
-> branch (see step 2). At this stage the app opens to an empty Learn tab; lessons and the other
-> features arrive as later tasks are built. Until reviewed lessons arrive, lessons are **drafts**
-> marked "DRAFT — not reviewed".
-
+> **What you'll see today.** Setup and foundations (tasks T001–T021) are built: the app opens to an
+> empty Learn tab with Learn and Journal tabs. Lessons and the other features arrive as later tasks
+> are built (`specs/001-turiya-learn/tasks.md`). Until reviewed lessons arrive, lessons are
+> **drafts** marked "DRAFT — not reviewed".
 ---
 
 ## 1. What you need
@@ -55,17 +53,6 @@ cd mandukya-answers
 git checkout main
 git pull
 ```
-
-**Until the app is merged into `main`**, switch to the branch that has it:
-
-```powershell
-git fetch origin
-git checkout impl/setup-foundations
-git pull
-```
-
-If git says the branch is "already checked out at …", it's open in a worktree folder. Run the
-remaining steps from the folder it names instead.
 
 ---
 
@@ -181,7 +168,7 @@ Everything is stored **only on the device**:
 
 | Problem | Fix |
 |---|---|
-| "No package.json found" or "No package found in this workspace" | You're on a branch without the app code, probably `main` before the merge. Switch to `impl/setup-foundations` (step 2). |
+| "No package.json found" or "No package found in this workspace" | You're in the wrong folder or on an old branch. Run `git checkout main` and `git pull` in `mandukya-answers` (step 2). |
 | `pnpm` isn't recognised | Run `corepack enable`, then open a new terminal window. |
 | "running scripts is disabled on this system" (Windows) | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
 | "Filename too long" during install (Windows) | `git config --global core.longpaths true`, delete `node_modules`, then `pnpm install` again. |
