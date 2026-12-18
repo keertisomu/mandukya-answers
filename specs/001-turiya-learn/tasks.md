@@ -43,21 +43,21 @@ else.
 
 **Purpose**: an empty monorepo that installs, typechecks, lints and tests.
 
-- [ ] T001 Create the pnpm monorepo root with workspaces `apps/*` and `packages/*`.
+- [X] T001 Create the pnpm monorepo root with workspaces `apps/*` and `packages/*`.
   - Files: `package.json` (scripts `typecheck`, `lint`, `test`, `content:check`, `test:crisis`, `e2e`), `pnpm-workspace.yaml`, `tsconfig.base.json` (strict) and `.nvmrc` (Node 24).
-- [ ] T002 Scaffold the Expo app in `apps/mobile/` with Expo SDK 58 (or the latest stable), TypeScript and Expo Router.
+- [X] T002 Scaffold the Expo app in `apps/mobile/` with Expo SDK 58 (or the latest stable), TypeScript and Expo Router.
   - Also add `expo-localization` (device region for the support list, research R12).
   - Use the tabs template, trimmed to nothing.
   - Add `react-native-mmkv`, `expo-notifications` and `@expo-google-fonts/{newsreader,karla,noto-serif-devanagari}`.
   - Do **not** add `expo-updates` or any analytics or crash SDK (research R8).
-- [ ] T003 [P] Scaffold `packages/shared/` as a TypeScript library with Zod, `gray-matter` and Vitest.
+- [X] T003 [P] Scaffold `packages/shared/` as a TypeScript library with Zod, `gray-matter` and Vitest.
   - Files: `packages/shared/package.json`, `packages/shared/tsconfig.json`, `packages/shared/vitest.config.ts`, `packages/shared/src/index.ts`.
-- [ ] T004 [P] Configure ESLint and Prettier for the whole repo in `eslint.config.mjs` and `.prettierrc`, with `lint` and `format` scripts in the root `package.json`.
-- [ ] T005 [P] Configure Jest with `jest-expo` and React Native Testing Library in `apps/mobile/jest.config.js`, with an MMKV mock in `apps/mobile/test/setup.ts`.
-- [ ] T006 [P] Configure an Expo development build in `apps/mobile/eas.json` (profiles `development`, `preview`, `production`) and `apps/mobile/app.json`.
+- [X] T004 [P] Configure ESLint and Prettier for the whole repo in `eslint.config.mjs` and `.prettierrc`, with `lint` and `format` scripts in the root `package.json`.
+- [X] T005 [P] Configure Jest with `jest-expo` and React Native Testing Library in `apps/mobile/jest.config.js`, with an MMKV mock in `apps/mobile/test/setup.ts`.
+- [X] T006 [P] Configure an Expo development build in `apps/mobile/eas.json` (profiles `development`, `preview`, `production`) and `apps/mobile/app.json`.
   - Set the app name "Turiya", bundle IDs and `newArchEnabled`.
   - Leave out `updates`.
-- [ ] T007 [P] Add CI in `.github/workflows/ci.yml`: on push and PR, run `pnpm install`, `typecheck`, `lint`, `test`, `content:check` and `test:crisis` on Node 24.
+- [X] T007 [P] Add CI in `.github/workflows/ci.yml`: on push and PR, run `pnpm install`, `typecheck`, `lint`, `test`, `content:check` and `test:crisis` on Node 24.
 
 **Checkpoint**: `pnpm install && pnpm typecheck && pnpm lint && pnpm test` pass on an empty project.
 
@@ -72,48 +72,48 @@ story uses.
 
 ### Content schema and build (contracts/lesson-file.md, data-model §1)
 
-- [ ] T008 [P] Write failing tests for single-file validation in `packages/shared/test/content/schema.test.ts`. Cover:
+- [X] T008 [P] Write failing tests for single-file validation in `packages/shared/test/content/schema.test.ts`. Cover:
   - a valid mantra 7 part 1 file (from the contract example);
   - a missing `pronunciation`;
   - `karikas` or `ending` on a non-last part;
   - `featured` missing;
   - a bad `mantra` number.
-- [ ] T009 [P] Write failing tests for whole-Path validation in `packages/shared/test/content/validate.test.ts`. Cover:
+- [X] T009 [P] Write failing tests for whole-Path validation in `packages/shared/test/content/validate.test.ts`. Cover:
   - a gap in `order`;
   - `part.n` out of range;
   - two endings for one mantra;
   - a kārikā appearing twice;
   - a mantra with kārikās that doesn't have exactly one `featured`;
   - in **release** mode: mantras 1–12 not all present, any of Kārikā 1.1–1.29 missing, or `reviewedBy` missing.
-- [ ] T010 Implement the Zod schemas `Phrase`, `Karika`, `Ending` and `Lesson` in `packages/shared/src/content/schema.ts`, exactly as in data-model §1, so that T008 passes.
-- [ ] T011 Implement `validatePath(lessons, { release })` in `packages/shared/src/content/validate.ts`, with the data-model §1 build checks, so that T009 passes.
+- [X] T010 Implement the Zod schemas `Phrase`, `Karika`, `Ending` and `Lesson` in `packages/shared/src/content/schema.ts`, exactly as in data-model §1, so that T008 passes.
+- [X] T011 Implement `validatePath(lessons, { release })` in `packages/shared/src/content/validate.ts`, with the data-model §1 build checks, so that T009 passes.
   - **Development mode**: structure and order.
   - **Release mode**: also completeness (12 mantras, all 29 kārikās) and review fields.
-- [ ] T012 Implement the content build CLI in `packages/shared/scripts/build-content.ts`:
+- [X] T012 Implement the content build CLI in `packages/shared/scripts/build-content.ts`:
   - read `content/path/mandukya/*.md` with `gray-matter`;
   - validate with T010 and T011;
   - turn `note`, `summary` and any Markdown body into simple text blocks (`{ type: "p", spans: [{ text, em? }] }`);
   - write `apps/mobile/src/content/generated/path.json` with a `contentVersion` (content hash);
   - wire up `pnpm content:check`, which validates only, and `pnpm content:check --release`.
-- [ ] T013 Add development-only draft lessons in `content/path/mandukya/`, so the app can be built before real content arrives.
+- [X] T013 Add development-only draft lessons in `content/path/mandukya/`, so the app can be built before real content arrives.
   - Files: `content/path/mandukya/01-mantra-1.md`, `content/path/mandukya/07-mantra-7-not-the-knower.md`, `content/path/mandukya/08-mantra-7-not-the-known.md`, `content/path/mandukya/09-mantra-7-what-it-is.md`.
   - Use the contract example. Mark every `note`, `meaning` and `summary` as `"DRAFT — not reviewed"`, and give no `reviewedBy`, so a release build can never ship them.
 
 ### App foundations
 
-- [ ] T014 [P] Implement the storage wrapper in `apps/mobile/src/storage/storage.ts`:
+- [X] T014 [P] Implement the storage wrapper in `apps/mobile/src/storage/storage.ts`:
   - typed `read(key, fallback)` and `write(key, value)` over MMKV, for the keys `turiya_progress_v1`, `turiya_saved_v1`, `turiya_journal_v1` and `turiya_settings_v1`;
   - every call wrapped in try/catch, returning the fallback on failure (data-model §2).
-- [ ] T015 [P] Write tests for the storage wrapper in `apps/mobile/test/storage.test.ts`: round trip, a corrupt value returns the fallback, and a throwing MMKV returns the fallback.
-- [ ] T016 [P] Encode the design tokens in `apps/mobile/src/theme/tokens.ts`: colours, radii, spacing and type scale from `design/README.md` → "Design Tokens".
-- [ ] T017 [P] Load the bundled fonts (Newsreader, Karla, Noto Serif Devanagari) in `apps/mobile/src/theme/fonts.ts`, with no network font loading.
-- [ ] T018 [P] Add `useReducedMotion()` in `apps/mobile/src/theme/motion.ts`. It returns the OS setting, and is used to turn off the `breathe`, `fadeup` and `driftglow` animations (FR-019).
-- [ ] T019 [P] Create the base components in `apps/mobile/src/components/`: `Screen.tsx`, `Card.tsx`, `Button.tsx` (minimum 44px target, FR-018), `SanskritText.tsx` (Noto Serif Devanagari) and `Eyebrow.tsx`.
-- [ ] T020 Create the app shell in `apps/mobile/app/`, with the tabs labelled in English with British/Commonwealth spelling (FR-021):
+- [X] T015 [P] Write tests for the storage wrapper in `apps/mobile/test/storage.test.ts`: round trip, a corrupt value returns the fallback, and a throwing MMKV returns the fallback.
+- [X] T016 [P] Encode the design tokens in `apps/mobile/src/theme/tokens.ts`: colours, radii, spacing and type scale from `design/README.md` → "Design Tokens".
+- [X] T017 [P] Load the bundled fonts (Newsreader, Karla, Noto Serif Devanagari) in `apps/mobile/src/theme/fonts.ts`, with no network font loading.
+- [X] T018 [P] Add `useReducedMotion()` in `apps/mobile/src/theme/motion.ts`. It returns the OS setting, and is used to turn off the `breathe`, `fadeup` and `driftglow` animations (FR-019).
+- [X] T019 [P] Create the base components in `apps/mobile/src/components/`: `Screen.tsx`, `Card.tsx`, `Button.tsx` (minimum 44px target, FR-018), `SanskritText.tsx` (Noto Serif Devanagari) and `Eyebrow.tsx`.
+- [X] T020 Create the app shell in `apps/mobile/app/`, with the tabs labelled in English with British/Commonwealth spelling (FR-021):
   - root layout in `apps/mobile/app/_layout.tsx`: load fonts, hide the splash screen;
   - two-tab layout in `apps/mobile/app/(tabs)/_layout.tsx`: Learn, then Journal; the app opens to Learn (FR-015);
   - placeholder screens `apps/mobile/app/(tabs)/learn.tsx` and `apps/mobile/app/(tabs)/journal.tsx`.
-- [ ] T021 [P] Implement the content access module in `apps/mobile/src/content/path.ts`, which loads `generated/path.json`. It provides `getLessons()`, `getLesson(id)`, `getLessonByOrder(n)` and `lessonCount()`.
+- [X] T021 [P] Implement the content access module in `apps/mobile/src/content/path.ts`, which loads `generated/path.json`. It provides `getLessons()`, `getLesson(id)`, `getLessonByOrder(n)` and `lessonCount()`.
 
 **Checkpoint**: `pnpm content:check` passes on the draft lessons; the app boots offline to an empty
 Learn tab; storage tests pass.

@@ -3,11 +3,10 @@
 How to launch the Turiya app on your own computer, on an Android emulator, an Android phone or an
 iPhone, and try its features.
 
-> **Not runnable yet.** The repo holds the plan, but the app's code is still being built (tasks
-> T001–T021 onward in `specs/001-turiya-learn/tasks.md`). These steps work once that code is merged
-> into `main`. Until reviewed lessons arrive, the app shows **draft lessons** marked "DRAFT — not
-> reviewed".
-
+> **What you'll see today.** Setup and foundations (tasks T001–T021) are built: the app opens to an
+> empty Learn tab with Learn and Journal tabs. Lessons and the other features arrive as later tasks
+> are built (`specs/001-turiya-learn/tasks.md`). Until reviewed lessons arrive, lessons are
+> **drafts** marked "DRAFT — not reviewed".
 ---
 
 ## 1. What you need
@@ -81,7 +80,7 @@ minutes; later launches take seconds.
 2. Press **▶** to start the emulator, and wait until its home screen appears.
 3. In your terminal:
    ```powershell
-   pnpm --filter mobile android
+   pnpm --filter @turiya/mobile android
    ```
    Turiya installs on the emulator and opens.
 
@@ -89,12 +88,12 @@ minutes; later launches take seconds.
 
 1. On the phone, turn on **Developer options → USB debugging**.
 2. Connect it by USB and accept the "Allow USB debugging?" prompt.
-3. Run `pnpm --filter mobile android`.
+3. Run `pnpm --filter @turiya/mobile android`.
 
 ### Option C: iPhone simulator (Mac only)
 
 ```bash
-pnpm --filter mobile ios
+pnpm --filter @turiya/mobile ios
 ```
 
 ### Option D: your iPhone, from Windows
@@ -169,10 +168,11 @@ Everything is stored **only on the device**:
 
 | Problem | Fix |
 |---|---|
+| "No package.json found" or "No package found in this workspace" | You're in the wrong folder or on an old branch. Run `git checkout main` and `git pull` in `mandukya-answers` (step 2). |
 | `pnpm` isn't recognised | Run `corepack enable`, then open a new terminal window. |
 | "running scripts is disabled on this system" (Windows) | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
 | "Filename too long" during install (Windows) | `git config --global core.longpaths true`, delete `node_modules`, then `pnpm install` again. |
-| The app opens in **Expo Go** and crashes | Expected. Use `pnpm --filter mobile android` (or `ios`) instead of Expo Go. |
+| The app opens in **Expo Go** and crashes | Expected. Use `pnpm --filter @turiya/mobile android` (or `ios`) instead of Expo Go. |
 | "No Android connected device found" | Start the emulator first (step 4A), or reconnect your phone and accept the USB prompt. |
 | "SDK location not found" | In Android Studio, open **SDK Manager** and install the latest SDK, then restart the terminal. |
 | The app shows lessons marked "DRAFT" | Expected until the reviewed lessons are added. |
