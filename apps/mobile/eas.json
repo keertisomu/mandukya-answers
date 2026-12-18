@@ -1,0 +1,24 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": { "CONTENT_MODE": "development" }
+    },
+    "preview": {
+      "distribution": "internal",
+      "env": { "CONTENT_MODE": "development" }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": { "CONTENT_MODE": "release" }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

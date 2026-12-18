@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Turiya",
+    "slug": "turiya",
+    "scheme": "turiya",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "backgroundColor": "#F7F4EE",
+    "ios": {
+      "bundleIdentifier": "app.turiya.mobile",
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "app.turiya.mobile",
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-localization",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F7F4EE"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#8A6A52"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
